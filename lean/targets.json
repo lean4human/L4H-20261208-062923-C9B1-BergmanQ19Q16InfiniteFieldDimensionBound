@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-062923-C9B1-BergmanQ19Q16InfiniteFieldDimensionBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(F\\) be any infinite field and let \\(R\\) be a finite-dimensional associative, commutative, nilpotent \\(F\\)-algebra. Let \\(V\\) be an \\(F\\)-linear subspace of \\(R\\) and let \\(n\\) be a positive integer. Suppose that\n\\[\n  v^n \\ne 0 \\qquad \\text{for every } v\\in V\\setminus\\{0\\}.\n\\]\nMust \\(R\\) satisfy\n\\[\n  \\dim_F R \\ge n\\,\\dim_F V?\n\\]",
+          "title": "Bergman’s Question 19 on the Dimension Bound of Question 16 over Infinite Fields",
+          "value": "This question tests whether the dimension bound depends on algebraic closedness even when the field is infinite and multiplication retains associativity and commutativity. The field condition governs whether every nonzero vector of a subspace can have nonzero power within a small algebra."
+        },
+        "zh": {
+          "statement": "设 \\(F\\) 为任意无限域，\\(R\\) 为有限维的结合、交换、幂零 \\(F\\)-代数。设 \\(V\\) 为 \\(R\\) 的一个 \\(F\\)-线性子空间，\\(n\\) 为正整数。假设\n\\[\n  v^n \\ne 0 \\qquad \\bigl(v\\in V\\setminus\\{0\\}\\bigr).\n\\]\n是否必有\n\\[\n  \\dim_F R \\ge n\\,\\dim_F V?\n\\]",
+          "title": "伯格曼问题 19 中的无限域维数下界（问题 16）",
+          "value": "这道题检验在保留乘法结合性与交换性的前提下，维数下界是否仍依赖域的代数闭性。域的条件会影响一个低维代数能否容纳一个所有非零向量的指定次幂都非零的子空间。"
+        }
+      },
+      "source": {
+        "authors": [
+          "George M. Bergman"
+        ],
+        "locator": "arXiv:1206.0326v2, §4, printed/PDF p. 8, Question 19, final clause (drop algebraic closedness or weaken it to “F is infinite”). This target takes the infinite-field alternative. Question 16, printed/PDF p. 7, specifies the hypotheses and bound. Conventions 2, p. 2, specifies associativity and the scalar field for dimensions.",
+        "path": "README.md",
+        "prior_credit": "George M. Bergman posed both field alternatives in the 2012 preprint. Example 20 of v2 supplies the inner-product mechanism in a nonassociative real cubing construction. TrureTuring’s fixed BergmanInfiniteFieldRefutation.result formalizes an associative, commutative, three-dimensional rational model using the quadratic truncation, with every triple product zero. At exponent two its two-dimensional subspace gives a violation of the bound. The same rational model refutes the all-fields assertion. The checked sources establish this attribution for the construction and formalization. Earlier exact priority remains unverified.",
+        "revision": "d31da95110eabacd4f56c1f6265ecefa1bed703a",
+        "sha256": "fe0d65061a465ecdaa7e61432563309512cd1aebc92b89e2d448ff48ed394371"
+      },
+      "state": "preparing",
+      "target_digest": "7243824fe402cd51bc75aafb280b19c500ccd09c3f592ab7c177371d4ae56707"
+    }
+  }
 }
