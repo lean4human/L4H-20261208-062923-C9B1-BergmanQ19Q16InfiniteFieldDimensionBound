@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(F\\) be any infinite field",
+      "id": "infinite-field",
+      "lean_fragment": "∀ (F : Type) [Field F] [Infinite F]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "finite-dimensional associative, commutative, nilpotent",
+      "id": "finite-dimension",
+      "lean_fragment": "(R : Type) [AddCommGroup R] [Module F R] [FiniteDimensional F R]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Multiplication is \\(F\\)-bilinear, and a multiplicative identity is not required.",
+      "id": "multiplication",
+      "lean_fragment": "(μ : R →ₗ[F] R →ₗ[F] R),\n    (∀ x y z : R, μ (μ x y) z = μ x (μ y z)) →\n    (∀ x y : R, μ x y = μ y x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nilpotence means there is a single integer",
+      "id": "common-nilpotence",
+      "lean_fragment": "∃ k : ℕ, ∀ (xs : List R) (z : R), xs.length = k →\n    xs.foldr (fun x y => μ x y) z = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(V\\) be an \\(F\\)-linear subspace of \\(R\\) and let \\(n\\) be a positive integer.",
+      "id": "subspace-and-exponent",
+      "lean_fragment": "∀ (V : Submodule F R) (n : ℕ), 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "v^n \\ne 0 \\qquad \\text{for every } v\\in V\\setminus\\{0\\}.",
+      "id": "nonvanishing",
+      "lean_fragment": "(∀ v ∈ V, v ≠ 0 →\n        (List.replicate (n - 1) v).foldr (fun x y => μ x y) v ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\dim_F R \\ge n\\,\\dim_F V?",
+      "id": "dimension-bound",
+      "lean_fragment": "n * Module.finrank F V ≤ Module.finrank F R",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d31da95110eabacd4f56c1f6265ecefa1bed703a",
+  "reading": {
+    "en": {
+      "contribution": "The target states the affirmative infinite-field assertion as one closed Lean proposition. At n = 2 over ℚ, the coordinate plane of dimension two in (ℚ × ℚ) × ℚ has nonzero square for every nonzero member. The last coordinate annihilates the algebra, so all triple products vanish. The claimed inequality becomes 4 ≤ 3.",
+      "credit": "George M. Bergman posed the field alternatives in June 2012. The fixed v2 is dated January 2013 and the AMS chapter appeared in 2014. Example 20 credits Bergman for the inner-product mechanism. The pinned TrureTuring declaration formalizes its associative quadratic truncation over the rationals. Earlier exact priority remains unverified. https://arxiv.org/pdf/1206.0326v2#page=8 https://github.com/the-omega-institute/trureturing/blob/6a75e45ffa17e072af804ba14016546336421869/D5/S0/Certificates/Algebra/BergmanInfiniteFieldRefutation.lean#L71-L108",
+      "motivation": "Bergman asks how the field hypothesis affects a dimension bound controlled by nonvanishing powers on a subspace.",
+      "statement": "Let \\(F\\) be any infinite field and let \\(R\\) be a finite-dimensional associative, commutative, nilpotent \\(F\\)-algebra. Let \\(V\\) be an \\(F\\)-linear subspace of \\(R\\) and let \\(n\\) be a positive integer. Suppose that\n\\[\n  v^n \\ne 0 \\qquad \\text{for every } v\\in V\\setminus\\{0\\}.\n\\]\nMust \\(R\\) satisfy\n\\[\n  \\dim_F R \\ge n\\,\\dim_F V?\n\\]",
+      "title": "Bergman’s Question 19 on the Dimension Bound of Question 16 over Infinite Fields"
+    },
+    "zh": {
+      "contribution": "冻结目标写出对所有无限域成立的肯定命题。有理数上的三维代数含一个二维子空间，其中每个非零向量的平方都非零，而三重积一律为零。取 n = 2 即违反维数下界。",
+      "credit": "George M. Bergman 在 2012 年提出这两个域条件分支。固定预印本为 2013 年的第二版，正式出版于 2014 年。例 20 给出内积乘法的机制，TrureTuring 将它的二次截断在有理数上形式化。更早的精确解答归属仍待考。 https://arxiv.org/pdf/1206.0326v2#page=8 https://github.com/the-omega-institute/trureturing/blob/6a75e45ffa17e072af804ba14016546336421869/D5/S0/Certificates/Algebra/BergmanInfiniteFieldRefutation.lean#L71-L108",
+      "motivation": "Bergman 考察一个由子空间上非零次幂控制的维数下界是否依赖代数闭性。",
+      "statement": "设 \\(F\\) 为任意无限域，\\(R\\) 为有限维的结合、交换、幂零 \\(F\\)-代数。设 \\(V\\) 为 \\(R\\) 的一个 \\(F\\)-线性子空间，\\(n\\) 为正整数。假设\n\\[\n  v^n \\ne 0 \\qquad \\bigl(v\\in V\\setminus\\{0\\}\\bigr).\n\\]\n是否必有\n\\[\n  \\dim_F R \\ge n\\,\\dim_F V?\n\\]",
+      "title": "伯格曼问题 19 中的无限域维数下界（问题 16）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-062923-C9B1-BergmanQ19Q16InfiniteFieldDimensionBound",
+  "review_scope": {
+    "boundary_cases": "The exponent n = 1 gives the usual subspace dimension inequality. The condition on V = 0 is vacuous and its bound holds. The nilpotence length N = 1 occurs precisely for the zero algebra.",
+    "correspondence": {
+      "conclusion": "The target states the affirmative bound n * Module.finrank F V ≤ Module.finrank F R. Both ranks use the same base field F.",
+      "correspondence": "The common nilpotence condition represents all products of a fixed positive length. The power encoding counts the final factor, giving exactly n factors. The Lean ranks are ordinary F-dimensions.",
+      "definitions": "Curried F-linear maps are exactly F-bilinear multiplications. Associativity supplies an unambiguous bracketing convention and commutativity is an explicit law. All dimensions are over F. The common vanishing length is k+1.",
+      "hypotheses": "Infinitude, finite dimension, bilinearity, associativity, commutativity, common product nilpotence, a linear subspace, a positive exponent, and nonzero powers of its nonzero members.",
+      "reviewer": "site-review-x4Zh8A2_jG8Mdy5qErptHboTVlMVAh6FPA3RRZL6CJM",
+      "scope": "Question 19 asks whether the algebraically closed hypothesis in Question 16 can be dropped or weakened to “F is infinite”. The frozen target captures the associative, commutative infinite-field branch. The rational counterexample also applies when the field quantifier includes finite fields. The algebraically closed Question 16 and the other subquestions have separate scopes. https://arxiv.org/pdf/1206.0326v2#page=7 https://arxiv.org/html/1206.0326v2#Thmtheorem19",
+      "source_statement": "Question 19 asks whether the algebraically closed hypothesis in Question 16 can be dropped or weakened to “F is infinite”. The frozen target captures the associative, commutative infinite-field branch. The rational counterexample also applies when the field quantifier includes finite fields. The algebraically closed Question 16 and the other subquestions have separate scopes. https://arxiv.org/pdf/1206.0326v2#page=7 https://arxiv.org/html/1206.0326v2#Thmtheorem19"
+    },
+    "dependencies": "The frozen target imports Mathlib linear maps, dimensions and finite-dimensionality. The proof workspace pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The displayed proposition and the fixed upstream claim are definitionally equal.",
+    "domains": "Quantify over arbitrary small infinite fields of any characteristic, finite-dimensional modules over the given field, each multiplication and subspace, and every positive natural exponent.",
+    "nonvacuity": "At n = 2 over ℚ, the coordinate plane of dimension two in (ℚ × ℚ) × ℚ has nonzero square for every nonzero member. The last coordinate annihilates the algebra, so all triple products vanish. The claimed inequality becomes 4 ≤ 3.",
+    "preparer": "site-publication-d31da95110eabacd4f56c1f6265ecefa1bed703a",
+    "reviewer": "site-review-x4Zh8A2_jG8Mdy5qErptHboTVlMVAh6FPA3RRZL6CJM",
+    "source_sha256": "fe0d65061a465ecdaa7e61432563309512cd1aebc92b89e2d448ff48ed394371",
+    "target_digest": "7243824fe402cd51bc75aafb280b19c500ccd09c3f592ab7c177371d4ae56707"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George M. Bergman"
+    ],
+    "locator": "arXiv:1206.0326v2, §4, printed/PDF p. 8, Question 19, final clause (drop algebraic closedness or weaken it to “F is infinite”). This target takes the infinite-field alternative. Question 16, printed/PDF p. 7, specifies the hypotheses and bound. Conventions 2, p. 2, specifies associativity and the scalar field for dimensions.",
+    "path": "README.md",
+    "prior_credit": "George M. Bergman posed both field alternatives in the 2012 preprint. Example 20 of v2 supplies the inner-product mechanism in a nonassociative real cubing construction. TrureTuring’s fixed BergmanInfiniteFieldRefutation.result formalizes an associative, commutative, three-dimensional rational model using the quadratic truncation, with every triple product zero. At exponent two its two-dimensional subspace gives a violation of the bound. The same rational model refutes the all-fields assertion. The checked sources establish this attribution for the construction and formalization. Earlier exact priority remains unverified.",
+    "revision": "d31da95110eabacd4f56c1f6265ecefa1bed703a",
+    "sha256": "fe0d65061a465ecdaa7e61432563309512cd1aebc92b89e2d448ff48ed394371"
+  },
+  "source_digest": "fe0d65061a465ecdaa7e61432563309512cd1aebc92b89e2d448ff48ed394371",
+  "sources": {
+    "README.md": {
+      "sha256": "fe0d65061a465ecdaa7e61432563309512cd1aebc92b89e2d448ff48ed394371"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.BilinearMap\nimport Mathlib.LinearAlgebra.Dimension.Finrank\nimport Mathlib.LinearAlgebra.FiniteDimensional.Defs\n\n/-- One positive product length works for all choices of factors.\nA list of length `k` is folded onto the final factor `z`. -/\ndef bergmanCommonNilpotent {F R : Type*} [Field F] [AddCommGroup R] [Module F R]\n    (μ : R →ₗ[F] R →ₗ[F] R) : Prop :=\n  ∃ k : ℕ, ∀ (xs : List R) (z : R), xs.length = k →\n    xs.foldr (fun x y => μ x y) z = 0\n\n/-- Bergman's Question 19, with the infinite-field hypothesis in Question 16. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] [Infinite F]\n    (R : Type) [AddCommGroup R] [Module F R] [FiniteDimensional F R]\n    (μ : R →ₗ[F] R →ₗ[F] R),\n    (∀ x y z : R, μ (μ x y) z = μ x (μ y z)) →\n    (∀ x y : R, μ x y = μ y x) →\n    bergmanCommonNilpotent μ →\n    ∀ (V : Submodule F R) (n : ℕ), 0 < n →\n      (∀ v ∈ V, v ≠ 0 →\n        (List.replicate (n - 1) v).foldr (fun x y => μ x y) v ≠ 0) →\n      n * Module.finrank F V ≤ Module.finrank F R\n",
+    "state": "preparing",
+    "target_digest": "7243824fe402cd51bc75aafb280b19c500ccd09c3f592ab7c177371d4ae56707"
+  },
+  "target_id": "proposition"
+}

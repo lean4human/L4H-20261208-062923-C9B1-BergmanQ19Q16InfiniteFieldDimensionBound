@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The statement includes ℚ and infinite fields of positive characteristic.",
+      "clause": "infinite-field",
+      "conclusion": "The target states the affirmative bound n * Module.finrank F V ≤ Module.finrank F R. Both ranks use the same base field F.",
+      "definitions": "Field and Infinite express the field laws and infinite carrier.",
+      "dependencies": "The frozen target imports Mathlib linear maps, dimensions and finite-dimensionality. The proof workspace pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "Infinitude is the replacement for algebraic closedness.",
+      "nonvacuity": "At n = 2 over ℚ, the coordinate plane of dimension two in (ℚ × ℚ) × ℚ has nonzero square for every nonzero member. The last coordinate annihilates the algebra, so all triple products vanish. The claimed inequality becomes 4 ≤ 3.",
+      "quantifiers": "Every infinite field F of any characteristic is included in the field quantifier.",
+      "scope_and_credit": "Question 19 asks whether the algebraically closed hypothesis in Question 16 can be dropped or weakened to “F is infinite”. The frozen target captures the associative, commutative infinite-field branch. The rational counterexample also applies when the field quantifier includes finite fields. The algebraically closed Question 16 and the other subquestions have separate scopes. https://arxiv.org/pdf/1206.0326v2#page=7 https://arxiv.org/html/1206.0326v2#Thmtheorem19",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero algebra is permitted and its only subspace is zero.",
+      "clause": "finite-dimension",
+      "conclusion": "The target states the affirmative bound n * Module.finrank F V ≤ Module.finrank F R. Both ranks use the same base field F.",
+      "definitions": "A vector space uses an additive commutative group and an F-module structure.",
+      "dependencies": "The frozen target imports Mathlib linear maps, dimensions and finite-dimensionality. The proof workspace pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "FiniteDimensional gives finite basis dimension.",
+      "nonvacuity": "At n = 2 over ℚ, the coordinate plane of dimension two in (ℚ × ℚ) × ℚ has nonzero square for every nonzero member. The last coordinate annihilates the algebra, so all triple products vanish. The claimed inequality becomes 4 ≤ 3.",
+      "quantifiers": "Every finite-dimensional R over the given F is included.",
+      "scope_and_credit": "Question 16 requires finite dimension, and Conventions 2 fixes F as the scalar field. https://arxiv.org/pdf/1206.0326v2#page=7 https://arxiv.org/pdf/1206.0326v2#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rational example has zero triple products under either bracketing.",
+      "clause": "multiplication",
+      "conclusion": "The target states the affirmative bound n * Module.finrank F V ≤ Module.finrank F R. Both ranks use the same base field F.",
+      "definitions": "Curried F-linear maps are exactly F-bilinear multiplications. Associativity supplies an unambiguous bracketing convention and commutativity is an explicit law.",
+      "dependencies": "The frozen target imports Mathlib linear maps, dimensions and finite-dimensionality. The proof workspace pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "Both laws quantify over all elements of R. There is no unit premise.",
+      "nonvacuity": "At n = 2 over ℚ, the coordinate plane of dimension two in (ℚ × ℚ) × ℚ has nonzero square for every nonzero member. The last coordinate annihilates the algebra, so all triple products vanish. The claimed inequality becomes 4 ≤ 3.",
+      "quantifiers": "Every curried linear multiplication satisfying both laws is included.",
+      "scope_and_credit": "Question 16 supplies commutativity, and Conventions 2 supplies associativity with a unit optional. https://arxiv.org/pdf/1206.0326v2#page=2 https://arxiv.org/pdf/1206.0326v2#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 0 means z = 0 for every z, corresponding to N = 1.",
+      "clause": "common-nilpotence",
+      "conclusion": "The target states the affirmative bound n * Module.finrank F V ≤ Module.finrank F R. Both ranks use the same base field F.",
+      "definitions": "Every (k+1)-factor product is represented. These products all vanish exactly when their F-linear span vanishes.",
+      "dependencies": "The frozen target imports Mathlib linear maps, dimensions and finite-dimensionality. The proof workspace pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "Common global product nilpotence is required by bergmanCommonNilpotent μ.",
+      "nonvacuity": "At n = 2 over ℚ, the coordinate plane of dimension two in (ℚ × ℚ) × ℚ has nonzero square for every nonzero member. The last coordinate annihilates the algebra, so all triple products vanish. The claimed inequality becomes 4 ≤ 3.",
+      "quantifiers": "One k works for every length-k list and each terminal factor.",
+      "scope_and_credit": "Page 1 defines nilpotence by one positive N with R^N = 0, which Question 16 retains. https://arxiv.org/pdf/1206.0326v2#page=1 https://arxiv.org/pdf/1206.0326v2#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent n = 1 gives the usual subspace dimension inequality. The condition on V = 0 is vacuous and its bound holds. The nilpotence length N = 1 occurs precisely for the zero algebra.",
+      "clause": "subspace-and-exponent",
+      "conclusion": "The target states the affirmative bound n * Module.finrank F V ≤ Module.finrank F R. Both ranks use the same base field F.",
+      "definitions": "Submodule F R is a vector subspace over F.",
+      "dependencies": "The frozen target imports Mathlib linear maps, dimensions and finite-dimensionality. The proof workspace pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The hypothesis excludes n = 0 and does not restrict V to be spanned by prescribed vectors.",
+      "nonvacuity": "At n = 2 over ℚ, the coordinate plane of dimension two in (ℚ × ℚ) × ℚ has nonzero square for every nonzero member. The last coordinate annihilates the algebra, so all triple products vanish. The claimed inequality becomes 4 ≤ 3.",
+      "quantifiers": "Every F-linear V and every positive integer n are tested.",
+      "scope_and_credit": "Question 16 quantifies over a subspace of R and an arbitrary positive integer. https://arxiv.org/pdf/1206.0326v2#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent n = 1 gives the usual subspace dimension inequality. The condition on V = 0 is vacuous and its bound holds. The nilpotence length N = 1 occurs precisely for the zero algebra.",
+      "clause": "nonvanishing",
+      "conclusion": "The target states the affirmative bound n * Module.finrank F V ≤ Module.finrank F R. Both ranks use the same base field F.",
+      "definitions": "The n−1 listed elements and the final v give exactly n factors.",
+      "dependencies": "The frozen target imports Mathlib linear maps, dimensions and finite-dimensionality. The proof workspace pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "Every tested vector has nonzero n-th power.",
+      "nonvacuity": "At n = 2 over ℚ, the coordinate plane of dimension two in (ℚ × ℚ) × ℚ has nonzero square for every nonzero member. The last coordinate annihilates the algebra, so all triple products vanish. The claimed inequality becomes 4 ≤ 3.",
+      "quantifiers": "The antecedent tests each nonzero element of the whole subspace.",
+      "scope_and_credit": "Question 16 puts the hypothesis on nonzero elements of V. Question 17 instead constrains the image of the power operation. https://arxiv.org/pdf/1206.0326v2#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent n = 1 gives the usual subspace dimension inequality. The condition on V = 0 is vacuous and its bound holds. The nilpotence length N = 1 occurs precisely for the zero algebra.",
+      "clause": "dimension-bound",
+      "conclusion": "The target states the affirmative bound n * Module.finrank F V ≤ Module.finrank F R. Both ranks use the same base field F.",
+      "definitions": "Module.finrank is the finite vector-space dimension.",
+      "dependencies": "The frozen target imports Mathlib linear maps, dimensions and finite-dimensionality. The proof workspace pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "V is a subspace of finite-dimensional R, so its dimension is finite.",
+      "nonvacuity": "At n = 2 over ℚ, the coordinate plane of dimension two in (ℚ × ℚ) × ℚ has nonzero square for every nonzero member. The last coordinate annihilates the algebra, so all triple products vanish. The claimed inequality becomes 4 ≤ 3.",
+      "quantifiers": "The inequality follows in the affirmative target for all the preceding data.",
+      "scope_and_credit": "Question 16 supplies the dimension bound and Question 19 varies the field hypothesis for that same bound. https://arxiv.org/pdf/1206.0326v2#page=7 https://arxiv.org/pdf/1206.0326v2#page=8",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2d98a27239082461e6453d8a18a1e95675f6fa6a5e3244b4d212e4a702e171b4",
+  "repository": "lean4human/L4H-20261208-062923-C9B1-BergmanQ19Q16InfiniteFieldDimensionBound",
+  "reviewer_operation": "site-review-x4Zh8A2_jG8Mdy5qErptHboTVlMVAh6FPA3RRZL6CJM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 19 asks whether the algebraically closed hypothesis in Question 16 can be dropped or weakened to “F is infinite”. The frozen target captures the associative, commutative infinite-field branch. The rational counterexample also applies when the field quantifier includes finite fields. The algebraically closed Question 16 and the other subquestions have separate scopes. https://arxiv.org/pdf/1206.0326v2#page=7 https://arxiv.org/html/1206.0326v2#Thmtheorem19 Curried F-linear maps are exactly F-bilinear multiplications. Associativity supplies an unambiguous bracketing convention and commutativity is an explicit law. The target states the affirmative bound n * Module.finrank F V ≤ Module.finrank F R. Both ranks use the same base field F. George M. Bergman posed the field alternatives in June 2012. The fixed v2 is dated January 2013 and the AMS chapter appeared in 2014. Example 20 credits Bergman for the inner-product mechanism. The pinned TrureTuring declaration formalizes its associative quadratic truncation over the rationals. Earlier exact priority remains unverified. https://arxiv.org/pdf/1206.0326v2#page=8 https://github.com/the-omega-institute/trureturing/blob/6a75e45ffa17e072af804ba14016546336421869/D5/S0/Certificates/Algebra/BergmanInfiniteFieldRefutation.lean#L71-L108",
+  "source_digest": "fe0d65061a465ecdaa7e61432563309512cd1aebc92b89e2d448ff48ed394371",
+  "target_id": "proposition"
+}
