@@ -24,6 +24,30 @@
           "value": "这道题检验在保留乘法结合性与交换性的前提下，维数下界是否仍依赖域的代数闭性。域的条件会影响一个低维代数能否容纳一个所有非零向量的指定次幂都非零的子空间。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponent n = 1 gives the usual subspace dimension inequality. The condition on V = 0 is vacuous and its bound holds. The nilpotence length N = 1 occurs precisely for the zero algebra.",
+        "correspondence": {
+          "conclusion": "The target states the affirmative bound n * Module.finrank F V ≤ Module.finrank F R. Both ranks use the same base field F.",
+          "correspondence": "The common nilpotence condition represents all products of a fixed positive length. The power encoding counts the final factor, giving exactly n factors. The Lean ranks are ordinary F-dimensions.",
+          "definitions": "Curried F-linear maps are exactly F-bilinear multiplications. Associativity supplies an unambiguous bracketing convention and commutativity is an explicit law. All dimensions are over F. The common vanishing length is k+1.",
+          "hypotheses": "Infinitude, finite dimension, bilinearity, associativity, commutativity, common product nilpotence, a linear subspace, a positive exponent, and nonzero powers of its nonzero members.",
+          "reviewer": "site-review-x4Zh8A2_jG8Mdy5qErptHboTVlMVAh6FPA3RRZL6CJM",
+          "scope": "Question 19 asks whether the algebraically closed hypothesis in Question 16 can be dropped or weakened to “F is infinite”. The frozen target captures the associative, commutative infinite-field branch. The rational counterexample also applies when the field quantifier includes finite fields. The algebraically closed Question 16 and the other subquestions have separate scopes. https://arxiv.org/pdf/1206.0326v2#page=7 https://arxiv.org/html/1206.0326v2#Thmtheorem19",
+          "source_statement": "Question 19 asks whether the algebraically closed hypothesis in Question 16 can be dropped or weakened to “F is infinite”. The frozen target captures the associative, commutative infinite-field branch. The rational counterexample also applies when the field quantifier includes finite fields. The algebraically closed Question 16 and the other subquestions have separate scopes. https://arxiv.org/pdf/1206.0326v2#page=7 https://arxiv.org/html/1206.0326v2#Thmtheorem19"
+        },
+        "dependencies": "The frozen target imports Mathlib linear maps, dimensions and finite-dimensionality. The proof workspace pins Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The displayed proposition and the fixed upstream claim are definitionally equal.",
+        "domains": "Quantify over arbitrary small infinite fields of any characteristic, finite-dimensional modules over the given field, each multiplication and subspace, and every positive natural exponent.",
+        "evidence": {
+          "audit_sha256": "30192f05ae96fd836bc9c4d901704f0058f3a7437addc508029ff878802c87d2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2d98a27239082461e6453d8a18a1e95675f6fa6a5e3244b4d212e4a702e171b4"
+        },
+        "nonvacuity": "At n = 2 over ℚ, the coordinate plane of dimension two in (ℚ × ℚ) × ℚ has nonzero square for every nonzero member. The last coordinate annihilates the algebra, so all triple products vanish. The claimed inequality becomes 4 ≤ 3.",
+        "preparer": "site-publication-d31da95110eabacd4f56c1f6265ecefa1bed703a",
+        "reviewer": "site-review-x4Zh8A2_jG8Mdy5qErptHboTVlMVAh6FPA3RRZL6CJM",
+        "source_sha256": "fe0d65061a465ecdaa7e61432563309512cd1aebc92b89e2d448ff48ed394371",
+        "target_digest": "7243824fe402cd51bc75aafb280b19c500ccd09c3f592ab7c177371d4ae56707"
+      },
       "source": {
         "authors": [
           "George M. Bergman"
@@ -34,7 +58,7 @@
         "revision": "d31da95110eabacd4f56c1f6265ecefa1bed703a",
         "sha256": "fe0d65061a465ecdaa7e61432563309512cd1aebc92b89e2d448ff48ed394371"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7243824fe402cd51bc75aafb280b19c500ccd09c3f592ab7c177371d4ae56707"
     }
   }
